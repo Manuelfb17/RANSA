@@ -1,0 +1,41 @@
+contenedores = [
+    {"codigo": "CAAU7455947", "vence": "25/10"},
+    {"codigo": "ZCSU6768362", "vence": "29/09"},
+    {"codigo": "CAAU5357514", "vence": "17/09"},
+    {"codigo": "TRHU4499598", "vence": "26/10"},
+    {"codigo": "MRKU3117801", "vence": "26/09"},
+    {"codigo": "MRKU4216305", "vence": "26/10"},
+    {"codigo": "MSBU6775092", "vence": "01/10"},
+    {"codigo": "FCIU9768664", "vence": "05/10"},
+    {"codigo": "MSDU6673890", "vence": "24/09"}]
+
+fecha_actual = "17/10"
+
+def convertir_fecha(fecha):
+    dia, mes = fecha.split("/")
+    return int(mes) * 100 + int(dia)
+
+buscado = input("INGRESAR Nº CONTENEDOR: ").upper()
+
+fecha_actual_num = convertir_fecha(fecha_actual)
+
+encontrado = False
+
+for c in contenedores:
+    if c["codigo"] == buscado:
+        encontrado = True
+        fecha_venc_num = convertir_fecha(c["vence"])
+
+        if fecha_venc_num < fecha_actual_num:
+            estado = "VENCIDO"
+        else:
+            estado = "VIGENTE"
+
+        print("\nCONTENEDOR INGRESADO:")
+        print(f"Contenedor: {c['codigo']}")
+        print(f"Fecha límite: {c['vence']}")
+        print(f"Estado: {estado}")
+        break
+
+if not encontrado:
+    print("\nCONTENEDOR NO INGRESADO")
